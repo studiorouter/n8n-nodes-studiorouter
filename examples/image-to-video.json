@@ -1,0 +1,100 @@
+{
+  "name": "Make an image and animate it",
+  "nodes": [
+    {
+      "id": "5d0a7a0e-6d0b-4f0e-9f57-1c6f0f6f1a01",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "5d0a7a0e-6d0b-4f0e-9f57-1c6f0f6f1a02",
+      "name": "Make the image",
+      "type": "@studiorouter/n8n-nodes-studiorouter.studioRouter",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "resource": "image",
+        "operation": "generate",
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "nano-banana-2",
+          "cachedResultName": "Nano Banana 2"
+        },
+        "prompt": "A red kite over a quiet beach at sunset, wide shot",
+        "options": {
+          "aspectRatio": "16:9"
+        }
+      }
+    },
+    {
+      "id": "5d0a7a0e-6d0b-4f0e-9f57-1c6f0f6f1a03",
+      "name": "Animate it",
+      "type": "@studiorouter/n8n-nodes-studiorouter.studioRouter",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "generate",
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "wan-3.0",
+          "cachedResultName": "Wan 3.0"
+        },
+        "prompt": "The kite climbs in the wind, slow aerial shot, sound of waves",
+        "inputFiles": {
+          "files": [
+            {
+              "useAs": "image",
+              "source": "binary",
+              "binaryPropertyName": "data"
+            }
+          ]
+        },
+        "options": {
+          "duration": 5
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Make the image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the image": {
+      "main": [
+        [
+          {
+            "node": "Animate it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

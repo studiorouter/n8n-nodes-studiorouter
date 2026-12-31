@@ -1,0 +1,85 @@
+{
+  "name": "Product photo to video ad",
+  "nodes": [
+    {
+      "id": "8c1b3b52-20a5-4c8f-8d3e-7b1e5b1c2b01",
+      "name": "Product photo form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Product photo to video ad",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Photo",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".jpg, .jpeg, .png",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What should happen",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "webhookId": "8c1b3b52-20a5-4c8f-8d3e-7b1e5b1c2b99"
+    },
+    {
+      "id": "8c1b3b52-20a5-4c8f-8d3e-7b1e5b1c2b02",
+      "name": "Make the video",
+      "type": "@studiorouter/n8n-nodes-studiorouter.studioRouter",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "generate",
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "wan-3.0",
+          "cachedResultName": "Wan 3.0"
+        },
+        "prompt": "={{ $json['What should happen'] }}",
+        "inputFiles": {
+          "files": [
+            {
+              "useAs": "image",
+              "source": "binary",
+              "binaryPropertyName": "Photo"
+            }
+          ]
+        },
+        "options": {
+          "aspectRatio": "9:16",
+          "duration": 5
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Product photo form": {
+      "main": [
+        [
+          {
+            "node": "Make the video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,35 @@
+{
+	"node": "@studiorouter/n8n-nodes-studiorouter.studioRouter",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Productivity"],
+	"alias": [
+		"AI",
+		"video",
+		"image",
+		"audio",
+		"text to video",
+		"image to video",
+		"text to image",
+		"upscale",
+		"voice",
+		"sound effects",
+		"Seedance",
+		"Muse",
+		"Wan",
+		"GPT Image",
+		"Nano Banana"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/studiorouter/n8n-nodes-studiorouter?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/studiorouter/n8n-nodes-studiorouter?tab=readme-ov-file"
+			}
+		]
+	}
+}
